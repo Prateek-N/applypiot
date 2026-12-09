@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head><title>Acme - Platform Engineer</title>
+<meta property="og:title" content="Acme - Platform Engineer"><meta property="og:site_name" content="Acme"></head>
+<body>
+<div class="posting-headline"><h2>Platform Engineer</h2></div>
+<div class="posting-page"><div class="content"><p>Kubernetes, Terraform, on-call.</p></div></div>
+<form id="application-form" class="application-form" action="/acme/abc/apply" method="POST">
+  <ul>
+    <li class="application-question"><label><div class="application-label">Resume/CV<span class="required">✱</span></div>
+      <div class="application-field"><input type="file" id="resume-upload-input" name="resume" required></div></label></li>
+    <li class="application-question"><label><div class="application-label">Full name<span class="required">✱</span></div>
+      <div class="application-field"><input type="text" name="name" required></div></label></li>
+    <li class="application-question"><label><div class="application-label">Email<span class="required">✱</span></div>
+      <div class="application-field"><input type="email" name="email" required></div></label></li>
+    <li class="application-question"><label><div class="application-label">Phone</div>
+      <div class="application-field"><input type="text" name="phone"></div></label></li>
+    <li class="application-question"><label><div class="application-label">Current company</div>
+      <div class="application-field"><input type="text" name="org"></div></label></li>
+    <li class="application-question"><label><div class="application-label">LinkedIn URL</div>
+      <div class="application-field"><input type="text" name="urls[LinkedIn]"></div></label></li>
+    <li class="application-question"><label><div class="application-label">GitHub URL</div>
+      <div class="application-field"><input type="text" name="urls[GitHub]"></div></label></li>
+    <li class="application-question custom-question">
+      <div class="application-label">How many years of Kubernetes experience do you have?<span class="required">✱</span></div>
+      <div class="application-field"><input type="text" name="cards[abc][field0]" required></div></li>
+    <li class="application-question custom-question">
+      <div class="application-label">Are you open to working in the office?<span class="required">✱</span></div>
+      <ul data-qa="multiple-choice">
+        <li><label><input type="radio" name="cards[abc][field1]" value="Yes" required><span class="application-answer-alternative">Yes</span></label></li>
+        <li><label><input type="radio" name="cards[abc][field1]" value="No"><span class="application-answer-alternative">No</span></label></li>
+      </ul></li>
+    <li class="application-question"><label><div class="application-label">Additional information</div>
+      <div class="application-field"><textarea name="comments" placeholder="Add a cover letter or anything else you want to share."></textarea></div></label></li>
+  </ul>
+  <button id="btn-submit" type="submit" class="postings-btn">Submit application</button>
+</form>
+</body>
+</html>

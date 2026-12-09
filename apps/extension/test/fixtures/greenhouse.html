@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head><title>Senior Backend Engineer at Acme</title>
+<meta property="og:title" content="Senior Backend Engineer">
+<meta property="og:site_name" content="Acme">
+</head>
+<body>
+<div class="job__header"><h1 class="job__title"><h1>Senior Backend Engineer</h1></h1><span class="company-name">at Acme</span></div>
+<div class="job__description"><p>Acme builds payments infrastructure. You will design APIs in Go and Postgres.</p></div>
+<form id="application-form" action="https://boards.greenhouse.io/acme/jobs/123">
+  <div class="field"><label for="first_name">First Name<span>*</span></label><input id="first_name" name="first_name" type="text" aria-required="true"></div>
+  <div class="field"><label for="last_name">Last Name<span>*</span></label><input id="last_name" name="last_name" type="text" aria-required="true"></div>
+  <div class="field"><label for="email">Email<span>*</span></label><input id="email" name="email" type="email" required></div>
+  <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel"></div>
+  <div class="field"><label for="resume">Resume/CV<span>*</span></label><input id="resume" name="resume" type="file" required></div>
+  <div class="field"><label for="cover_letter_text">Cover Letter</label><textarea id="cover_letter_text" name="cover_letter_text"></textarea></div>
+  <div class="field"><label for="question_1">LinkedIn Profile</label><input id="question_1" name="job_application[answers_attributes][0][text_value]" type="text"></div>
+  <div class="field"><label for="question_2">Are you legally authorized to work in the United States?<span>*</span></label>
+    <select id="question_2" name="job_application[answers_attributes][1][boolean_value]" required>
+      <option value="">Select...</option><option value="1">Yes</option><option value="0">No</option>
+    </select></div>
+  <div class="field"><label for="question_3">Will you now or in the future require sponsorship?<span>*</span></label>
+    <select id="question_3" name="job_application[answers_attributes][2][boolean_value]" required>
+      <option value="">Select...</option><option value="1">Yes</option><option value="0">No</option>
+    </select></div>
+  <div class="field"><label for="question_4">Why do you want to work at Acme?</label><textarea id="question_4" name="job_application[answers_attributes][3][text_value]" maxlength="1000"></textarea></div>
+  <fieldset><legend>Gender</legend>
+    <label><input type="radio" name="gender" value="m"> Male</label>
+    <label><input type="radio" name="gender" value="f"> Female</label>
+    <label><input type="radio" name="gender" value="x"> I don't wish to answer</label>
+  </fieldset>
+  <div class="field"><label for="question_5">Have you ever been convicted of a felony?</label>
+    <select id="question_5" name="job_application[answers_attributes][4][boolean_value]"><option value="">Select...</option><option value="1">Yes</option><option value="0">No</option></select></div>
+  <input type="hidden" name="authenticity_token" value="x">
+  <button id="submit_app" type="submit">Submit Application</button>
+</form>
+</body>
+</html>

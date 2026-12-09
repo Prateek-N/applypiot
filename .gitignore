@@ -1,0 +1,35 @@
+# dependencies
+node_modules
+.pnpm-store
+
+# build output / caches
+.turbo
+.next
+.output
+.wxt
+dist
+coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# env & secrets — ignore every .env variant, keep the template
+.env
+.env.*
+!.env.example
+
+# platform / tooling
+.vercel
+.neon
+
+# tests
+test-results
+playwright-report
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# os / editor
+.DS_Store
+Thumbs.db
