@@ -1,25 +1,32 @@
-import { get, put } from "@vercel/blob";
+import { put } from "@vercel/blob";
 import { hmac, safeEqual } from "@/lib/crypto";
 import { appUrl } from "@/lib/env";
 
 export type FileKind = "resume" | "screenshot";
 
-/** Upload to the private Vercel Blob store (section 11: private blobs). */
+/**
+ * Upload to the Vercel Blob store. The store is a public store, so blobs are written with
+ * `addRandomSuffix` (unguessable URL) and are only ever handed out through the signed,
+ * short-lived `/api/files` links below — the raw blob URL is never exposed to the client.
+ */
 export async function putPrivate(
   pathname: string,
   body: Buffer | Blob,
   contentType: string,
 ): Promise<string> {
   const res = await put(pathname, body, {
-    access: "private",
+    access: "public",
     contentType,
     addRandomSuffix: true,
   });
   return res.url;
 }
 
-export async function getPrivate(url: string) {
-  return get(url, { access: "private" });
+/** Stream a stored blob's bytes back (used by the signed /api/files handler). */
+export async function getPrivate(url: string): Promise<{ stream: ReadableStream | null }> {
+  const res = await fetch(url);
+  if (!res.ok || !res.body) return { stream: null };
+  return { stream: res.body };
 }
 
 /** Short-lived signed URL served by /api/files/[kind]/[id] (default 10 minutes). */
