@@ -68,9 +68,10 @@ async function viaAnthropicStructured<S extends z.ZodType>(c: LlmCall<S>): Promi
     max_tokens: c.maxTokens ?? (c.tier === "smart" ? 16_000 : 4_000),
     system: c.system,
     messages: [{ role: "user", content: c.prompt }],
+    // No `effort`: Haiku 4.5 (and Sonnet 4.5) reject it with a 400. The default
+    // works on every model; effort is a minor optimization not worth model-gating.
     output_config: {
       format: zodOutputFormat(c.schema),
-      effort: c.tier === "smart" ? "medium" : "low",
     },
   });
   if (res.stop_reason === "refusal") throw new Error("Model refused");
