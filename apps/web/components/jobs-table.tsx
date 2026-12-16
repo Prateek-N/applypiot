@@ -37,6 +37,29 @@ export function JobsTable({ rows }: { rows: JobRow[] }) {
   const params = useSearchParams();
   const [sorting, setSorting] = useState<SortingState>([{ id: "created_at", desc: true }]);
   const [globalFilter, setGlobalFilter] = useState(params.get("q") ?? "");
+  const [loc, setLoc] = useState("");
+  const [remoteOnly, setRemoteOnly] = useState(false);
+
+  // Distinct locations present in the jobs, for the location filter's suggestions.
+  const locationOptions = useMemo(
+    () =>
+      Array.from(new Set(rows.map((r) => r.location).filter((l): l is string => Boolean(l)))).sort((a, b) =>
+        a.localeCompare(b),
+      ),
+    [rows],
+  );
+
+  // Location / remote filtering runs client-side (all rows are already loaded).
+  const data = useMemo(
+    () =>
+      rows.filter((r) => {
+        const l = (r.location ?? "").toLowerCase();
+        if (remoteOnly && !l.includes("remote") && !l.includes("anywhere")) return false;
+        if (loc.trim() && !l.includes(loc.trim().toLowerCase())) return false;
+        return true;
+      }),
+    [rows, loc, remoteOnly],
+  );
 
   const columns = useMemo<ColumnDef<JobRow>[]>(
     () => [
@@ -96,7 +119,7 @@ export function JobsTable({ rows }: { rows: JobRow[] }) {
   );
 
   const table = useReactTable({
-    data: rows,
+    data,
     columns,
     state: { sorting, globalFilter },
     onSortingChange: setSorting,
@@ -123,6 +146,26 @@ export function JobsTable({ rows }: { rows: JobRow[] }) {
           onChange={(e) => setGlobalFilter(e.target.value)}
           className="max-w-xs"
         />
+        <Input
+          list="job-locations"
+          placeholder="Location (e.g. India, Bengaluru, Remote)"
+          value={loc}
+          onChange={(e) => setLoc(e.target.value)}
+          className="max-w-xs"
+        />
+        <datalist id="job-locations">
+          {locationOptions.map((l) => (
+            <option key={l} value={l} />
+          ))}
+        </datalist>
+        <label className="flex items-center gap-1.5 self-center text-sm">
+          <input
+            type="checkbox"
+            checked={remoteOnly}
+            onChange={(e) => setRemoteOnly(e.target.checked)}
+          />
+          Remote only
+        </label>
         <Select value={params.get("status") ?? ""} onChange={(e) => setParam("status", e.target.value)}>
           <option value="">All statuses</option>
           {JOB_STATUSES.map((s) => (
