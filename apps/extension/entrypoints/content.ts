@@ -21,7 +21,9 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export default defineContentScript({
   matches: ATS_HOST_PATTERNS,
   runAt: "document_idle",
-  allFrames: false,
+  // Run inside iframes too: Greenhouse/Workday forms are often embedded as an
+  // iframe on a company careers page, so the form lives in a sub-frame.
+  allFrames: true,
   main() {
     // Also injected on demand from the popup for other sites; run once per page.
     if (window.__applypilot) return;
