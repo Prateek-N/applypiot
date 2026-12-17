@@ -63,8 +63,10 @@ async function handle(msg: BgMessage, sender: chrome.runtime.MessageSender): Pro
       return true;
     case "inject":
       if (fromPage) throw new Error("Not allowed");
+      // allFrames: many ATS apply forms (Manatal, embedded Greenhouse/Workday)
+      // live in an iframe, so inject into every frame of the tab.
       await browser.scripting.executeScript({
-        target: { tabId: msg.tabId },
+        target: { tabId: msg.tabId, allFrames: true },
         files: ["/content-scripts/content.js"],
       });
       return true;
@@ -214,8 +216,9 @@ async function sendToTab<T>(tabId: number, msg: ContentMessage, tries = 10): Pro
     }
     if (i === 2) {
       // Not a statically matched host: inject (works only where a host permission exists).
+      // allFrames so an embedded ATS iframe (Manatal etc.) gets the content script too.
       await browser.scripting
-        .executeScript({ target: { tabId }, files: ["/content-scripts/content.js"] })
+        .executeScript({ target: { tabId, allFrames: true }, files: ["/content-scripts/content.js"] })
         .catch(() => {});
     }
     await sleep(1000);
