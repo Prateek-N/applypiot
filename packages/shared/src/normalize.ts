@@ -18,9 +18,6 @@ const STOP_WORDS = new Set([
   "if",
   "any",
   "this",
-  "role",
-  "position",
-  "company",
 ]);
 
 /**

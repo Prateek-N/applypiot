@@ -53,8 +53,17 @@ describe("dedupe", () => {
 describe("matchProfileField", () => {
   const profile = {
     ...EMPTY_PROFILE,
-    contact: { ...EMPTY_PROFILE.contact, first_name: "Ada", last_name: "Lovelace", email: "ada@example.com" },
+    contact: {
+      ...EMPTY_PROFILE.contact,
+      first_name: "Ada",
+      last_name: "Lovelace",
+      email: "ada@example.com",
+      location: "Gurugram, India",
+    },
     links: { ...EMPTY_PROFILE.links, linkedin: "https://linkedin.com/in/ada" },
+    experience: [
+      { title: "AI Engineer", company: "Acme", current: true, highlights: [] },
+    ],
   };
   const f = (label: string, extra: object = {}) => ({
     selector: "#x",
@@ -75,6 +84,20 @@ describe("matchProfileField", () => {
   it("returns null for unknown or empty", () => {
     expect(matchProfileField(f("Phone"), profile)).toBeNull();
     expect(matchProfileField(f("Why do you want to work here?"), profile)).toBeNull();
+  });
+  it("matches real-world label variants", () => {
+    // location with extra words / Indian phrasing
+    expect(matchProfileField(f("What is your current location? (city and country)"), profile)?.value).toBe(
+      "Gurugram, India",
+    );
+    expect(matchProfileField(f("Present location"), profile)?.value).toBe("Gurugram, India");
+    // current company / title / designation
+    expect(matchProfileField(f("Current Company"), profile)?.value).toBe("Acme");
+    expect(matchProfileField(f("Current Designation"), profile)?.value).toBe("AI Engineer");
+    expect(matchProfileField(f("Current Role"), profile)?.value).toBe("AI Engineer");
+  });
+  it("does not mistake relocation for location", () => {
+    expect(matchProfileField(f("Are you willing to relocate?"), profile)).toBeNull();
   });
 });
 

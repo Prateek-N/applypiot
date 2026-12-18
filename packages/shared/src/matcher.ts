@@ -65,12 +65,21 @@ type ProfileKey =
 const PROFILE_PATTERNS: Array<[ProfileKey, RegExp, string[]]> = [
   ["first_name", /^(first|given|preferred first|legal first) name$|^first$|^firstname$/, ["given-name"]],
   ["last_name", /^(last|family|sur|legal last) ?name$|^surname$|^lastname$/, ["family-name"]],
-  ["full_name", /^(full |legal )?name$|^full legal name$/, ["name"]],
-  ["email", /^e ?mail( address)?$/, ["email"]],
-  ["phone", /^(phone|mobile|cell|telephone)( number| phone)?$/, ["tel", "tel-national"]],
-  ["location", /^(current )?location$|^location city$|^where located$|^address$/, ["address-level2"]],
-  ["city", /^city$/, []],
-  ["country", /^country( residence)?$/, ["country", "country-name"]],
+  ["full_name", /^(full |legal )?name$|^full legal name$|^(candidate|applicant|your) name$/, ["name"]],
+  ["email", /^e ?mail( address)?$|^email id$/, ["email"]],
+  [
+    "phone",
+    /^(phone|mobile|cell|telephone)( number| phone| no)?$|^contact number$/,
+    ["tel", "tel-national"],
+  ],
+  // Any label mentioning "location" (word-boundary excludes "relocate"), plus common variants.
+  [
+    "location",
+    /\blocation\b|^(currently )?located$|^based$|^city( and)? country$|^address$/,
+    ["address-level2"],
+  ],
+  ["city", /^(current |present )?city$/, []],
+  ["country", /^country( of residence)?$/, ["country", "country-name"]],
   ["linkedin", /linkedin/, []],
   ["github", /github/, []],
   [
@@ -78,8 +87,16 @@ const PROFILE_PATTERNS: Array<[ProfileKey, RegExp, string[]]> = [
     /^(portfolio|website|personal website|personal site|blog)( url| link)?$|^other website$/,
     ["url"],
   ],
-  ["current_company", /^(current )?(company|employer)( name)?$|^current employer$/, ["organization"]],
-  ["current_title", /^(current )?(job )?title$/, ["organization-title"]],
+  [
+    "current_company",
+    /\b(current|present) (company|employer|organi[sz]ation)\b|^(company|employer|organi[sz]ation)( name)?$|^current employer$|currently (work|employed)/,
+    ["organization"],
+  ],
+  [
+    "current_title",
+    /\b(current|present) (job )?(title|role|position|designation)\b|^(job )?title$|^designation$|^current (role|position|designation)$/,
+    ["organization-title"],
+  ],
   ["school", /^(school|university|college)( name)?$/, []],
   ["degree", /^degree$/, []],
 ];
